@@ -1,0 +1,162 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MyShop</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Add Arabic font for RTL support -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="shop-navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="#/">
+        <div class="brand-icon gradient-primary">
+          <i data-lucide="store"></i>
+        </div>
+        <span class="brand-name">MyShop</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#/">Accueil</a>
+        <a href="#/#electronics">Électronique</a>
+        <a href="#/#jewelry">Bijoux</a>
+        <a href="#/#clothing">Vêtements</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Selector -->
+        <div class="language-selector">
+          <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Changer la langue">
+            <i data-lucide="globe"></i>
+            <span id="langDisplay">FR</span>
+          </button>
+          <div class="lang-dropdown" id="langMenu" hidden>
+            <button class="lang-option" data-lang="fr" type="button">
+              <span>Français</span>
+              <small>FR</small>
+            </button>
+            <button class="lang-option" data-lang="en" type="button">
+              <span>English</span>
+              <small>EN</small>
+            </button>
+            <button class="lang-option" data-lang="ar" type="button">
+              <span>العربية</span>
+              <small>ع</small>
+            </button>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="cartBtn" aria-label="Ouvrir le panier" type="button">
+          <i data-lucide="shopping-cart"></i>
+          <span class="badge badge-pill gradient-primary" id="cartCountBadge" hidden>0</span>
+        </button>
+
+        <a class="icon-btn" href="#/admin/login" aria-label="Administration">
+          <i data-lucide="user"></i>
+        </a>
+
+        <button class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu" type="button">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
+
+      <div class="mobile-menu-inner glass" role="dialog" aria-label="Menu mobile">
+        <a href="#/" class="mobile-link">Accueil</a>
+        <a href="#/#electronics" class="mobile-link">Électronique</a>
+        <a href="#/#jewelry" class="mobile-link">Bijoux</a>
+        <a href="#/#clothing" class="mobile-link">Vêtements</a>
+        <a href="#/admin/login" class="mobile-link">Admin</a>
+        
+        <!-- Mobile Language Selector -->
+        <div class="mobile-lang-selector">
+          <div class="mobile-lang-title">Langue / Language</div>
+          <div class="mobile-lang-buttons">
+            <button class="mobile-lang-btn active" data-lang="fr" type="button">
+              <span>Français</span>
+              <small>FR</small>
+            </button>
+            <button class="mobile-lang-btn" data-lang="en" type="button">
+              <span>English</span>
+              <small>EN</small>
+            </button>
+            <button class="mobile-lang-btn" data-lang="ar" type="button">
+              <span>العربية</span>
+              <small>ع</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-row">
+          <button class="btn btn-outline" id="themeToggle" type="button">Mode sombre</button>
+          <button class="btn btn-gradient" id="closeMobileMenu" type="button">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main id="app"></main>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <i data-lucide="shopping-cart"></i>
+        <span id="cartTitle">Panier (0)</span>
+      </div>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Fermer" type="button">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-footer" id="cartFooter" hidden>
+      <div class="total-row">
+        <span id="cartTotalLabel">Total</span>
+        <span class="total-price" id="cartTotal">0,00 €</span>
+      </div>
+      <button class="btn btn-gradient btn-lg w-full" id="checkoutBtn" type="button">Commander</button>
+      <button class="btn btn-outline btn-sm w-full" id="clearCartBtn" type="button">Vider le panier</button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- ✅ Charts (pour Dashboard Admin comme screenshots) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script src="app.js"></script>
+  
+  <div id="adminModal" class="overlay" hidden>
+  <div class="glass" style="position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); width:min(500px, 95%); padding:24px; border-radius:18px; z-index:1001;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <h2 id="modalTitle">Détails</h2>
+      <button class="icon-btn" onclick="closeAdminModal()"><i data-lucide="x"></i> Close</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+  
+</body>
+</html>
